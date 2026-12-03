@@ -18,6 +18,7 @@ services:
       SSHD: ${SSHD:-0}
       SSH_KEYS_FROM_GITHUB: ${SSH_KEYS_FROM_GITHUB:-}
       KEYRING: ${KEYRING:-0}
+      CLAUDE_CODE_EXPERIMENTAL_CODE_MODE: ${CLAUDE_CODE_EXPERIMENTAL_CODE_MODE:-1}
       UPDATE_CHANNEL: ${UPDATE_CHANNEL:-latest}
       UPDATE_TOOLS: ${UPDATE_TOOLS:-paseo,claude,playwright-mcp,chrome-devtools-mcp}
       UPDATE_MIN_AGE: ${UPDATE_MIN_AGE:-12h}

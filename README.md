@@ -151,3 +151,7 @@ ssh -p 2222 code@127.0.0.1
 ## Keyring (optional)
 
 `KEYRING=1` starts a D-Bus session bus and an unlocked gnome-keyring (Secret Service) for tools that need an OS keyring. It is a throwaway keyring with a fixed password inside the container; do not store real credentials in it.
+
+## Code mode
+
+Claude Code runs with `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`, for Paseo agents and shell sessions alike. Paseo passes the daemon environment to Claude, so no provider config is needed. Set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0` in `.env` to turn it off.
