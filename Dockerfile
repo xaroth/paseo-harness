@@ -19,9 +19,9 @@ ARG GO_VERSION=1.27.4
 RUN --mount=type=bind,source=docker/install/go.sh,target=/tmp/i.sh /tmp/i.sh
 ARG RUST_VERSION=1.100.1
 RUN --mount=type=bind,source=docker/install/rust.sh,target=/tmp/i.sh /tmp/i.sh
-ARG UV_VERSION=0.13.12
+ARG UV_VERSION=0.13.13
 RUN --mount=type=bind,source=docker/install/uv.sh,target=/tmp/i.sh /tmp/i.sh
-ARG JJ_VERSION=0.47.1
+ARG JJ_VERSION=0.48.0
 RUN --mount=type=bind,source=docker/install/jj.sh,target=/tmp/i.sh /tmp/i.sh
 ARG FLATC_VERSION=25.12.19
 RUN --mount=type=bind,source=docker/install/flatc.sh,target=/tmp/i.sh /tmp/i.sh
@@ -36,11 +36,11 @@ ARG PLAYWRIGHT_MCP_VERSION=0.0.86
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh playwright-mcp
-ARG PASEO_VERSION=0.19.0
+ARG PASEO_VERSION=0.19.3
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh paseo
-ARG CLAUDE_CODE_VERSION=2.1.335
+ARG CLAUDE_CODE_VERSION=2.1.337
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh claude
