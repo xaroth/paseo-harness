@@ -11,15 +11,15 @@ RUN --mount=type=bind,source=docker/install/apt.sh,target=/tmp/i.sh \
     /tmp/i.sh
 ARG GH_MIN_VERSION=2.81.0
 RUN --mount=type=bind,source=docker/install/gh.sh,target=/tmp/i.sh /tmp/i.sh
-ARG NODE_VERSION=26.14.0
+ARG NODE_VERSION=26.15.0
 RUN --mount=type=bind,source=docker/install/node.sh,target=/tmp/i.sh /tmp/i.sh
 ARG CLOUDFLARED_VERSION=2026.12.0
 RUN --mount=type=bind,source=docker/install/cloudflared.sh,target=/tmp/i.sh /tmp/i.sh
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 RUN --mount=type=bind,source=docker/install/go.sh,target=/tmp/i.sh /tmp/i.sh
 ARG RUST_VERSION=1.100.1
 RUN --mount=type=bind,source=docker/install/rust.sh,target=/tmp/i.sh /tmp/i.sh
-ARG UV_VERSION=0.13.13
+ARG UV_VERSION=0.13.14
 RUN --mount=type=bind,source=docker/install/uv.sh,target=/tmp/i.sh /tmp/i.sh
 ARG JJ_VERSION=0.48.0
 RUN --mount=type=bind,source=docker/install/jj.sh,target=/tmp/i.sh /tmp/i.sh
@@ -28,19 +28,19 @@ RUN --mount=type=bind,source=docker/install/flatc.sh,target=/tmp/i.sh /tmp/i.sh
 ARG FNM_VERSION=1.39.0
 RUN --mount=type=bind,source=docker/install/fnm.sh,target=/tmp/i.sh /tmp/i.sh
 RUN --mount=type=bind,source=docker/install/user.sh,target=/tmp/i.sh /tmp/i.sh
-ARG CHROME_DEVTOOLS_MCP_VERSION=1.15.0
+ARG CHROME_DEVTOOLS_MCP_VERSION=1.16.0
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh chrome-devtools-mcp
-ARG PLAYWRIGHT_MCP_VERSION=0.0.86
+ARG PLAYWRIGHT_MCP_VERSION=0.0.87
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh playwright-mcp
-ARG PASEO_VERSION=0.19.3
+ARG PASEO_VERSION=0.21.1
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh paseo
-ARG CLAUDE_CODE_VERSION=2.1.337
+ARG CLAUDE_CODE_VERSION=2.1.341
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh claude
