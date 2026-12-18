@@ -127,7 +127,7 @@ Commands, run with `docker compose exec paseo-harness <command>`:
 | `update --check` | per tool: image, overlay, previous and target version, last error |
 | `update` | update now; waits if another update is running |
 | `update --rollback <tool>` | switch back to the previous version, or to the image version when there is none. The version rolled back from is skipped until another version resolves or a pin names it |
-| `doctor` | toolchain versions, fast tool versions in use (image or overlay) and last update errors, mounts, Claude and gh auth, registered MCP servers, daemon health, relay and `worktrees.root` |
+| `doctor` | toolchain versions, fast tool versions in use (image or overlay) and last update errors, mounts, Claude and gh auth, registered MCP servers, daemon health, relay, `worktrees.root` and sshd state |
 
 If the overlay Paseo crashes 5 times within 300 seconds, the supervisor falls back to the image Paseo. To pin the whole image, set `IMAGE`, for example `ghcr.io/xaroth/paseo-harness:v0.1.0`, and `UPDATE_CHANNEL=image`.
 

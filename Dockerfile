@@ -19,7 +19,7 @@ ARG GO_VERSION=1.27.5
 RUN --mount=type=bind,source=docker/install/go.sh,target=/tmp/i.sh /tmp/i.sh
 ARG RUST_VERSION=1.100.1
 RUN --mount=type=bind,source=docker/install/rust.sh,target=/tmp/i.sh /tmp/i.sh
-ARG UV_VERSION=0.13.17
+ARG UV_VERSION=0.14.0
 RUN --mount=type=bind,source=docker/install/uv.sh,target=/tmp/i.sh /tmp/i.sh
 ARG JJ_VERSION=0.48.0
 RUN --mount=type=bind,source=docker/install/jj.sh,target=/tmp/i.sh /tmp/i.sh
@@ -32,7 +32,7 @@ ARG CHROME_DEVTOOLS_MCP_VERSION=1.17.0
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh chrome-devtools-mcp
-ARG PLAYWRIGHT_MCP_VERSION=0.0.87
+ARG PLAYWRIGHT_MCP_VERSION=0.0.88
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh playwright-mcp
