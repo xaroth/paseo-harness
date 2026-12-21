@@ -36,11 +36,11 @@ ARG PLAYWRIGHT_MCP_VERSION=0.0.88
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh playwright-mcp
-ARG PASEO_VERSION=0.21.6
+ARG PASEO_VERSION=0.22.2
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh paseo
-ARG CLAUDE_CODE_VERSION=2.1.352
+ARG CLAUDE_CODE_VERSION=2.1.354
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh claude
