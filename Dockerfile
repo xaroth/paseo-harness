@@ -17,7 +17,7 @@ ARG CLOUDFLARED_VERSION=2026.12.2
 RUN --mount=type=bind,source=docker/install/cloudflared.sh,target=/tmp/i.sh /tmp/i.sh
 ARG GO_VERSION=1.27.5
 RUN --mount=type=bind,source=docker/install/go.sh,target=/tmp/i.sh /tmp/i.sh
-ARG RUST_VERSION=1.100.1
+ARG RUST_VERSION=1.101.0
 RUN --mount=type=bind,source=docker/install/rust.sh,target=/tmp/i.sh /tmp/i.sh
 ARG UV_VERSION=0.14.0
 RUN --mount=type=bind,source=docker/install/uv.sh,target=/tmp/i.sh /tmp/i.sh
@@ -40,11 +40,11 @@ ARG OPENVIKING_VERSION=0.5.8
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh openviking
-ARG PASEO_VERSION=0.22.2
+ARG PASEO_VERSION=0.23.0
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh paseo
-ARG CLAUDE_CODE_VERSION=2.1.354
+ARG CLAUDE_CODE_VERSION=2.1.358
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh claude
