@@ -1,6 +1,6 @@
 # paseo-harness
 
-A Debian container image (`ghcr.io/xaroth/paseo-harness`) that runs the [Paseo](https://www.npmjs.com/package/@getpaseo/cli) daemon alongside a development toolchain (Node, Go, Rust, Python via uv, gh, jj, cloudflared, Chromium) for coding agents such as Claude Code. Configuration, caches and the workspace live on volumes, so the image can be replaced freely. Paseo, Claude Code, Playwright MCP and Chrome DevTools MCP update at runtime without a new image.
+A Debian container image (`ghcr.io/xaroth/paseo-harness`) that runs the [Paseo](https://www.npmjs.com/package/@getpaseo/cli) daemon alongside a development toolchain (Node, Go, Rust, Python via uv, gh, jj, cloudflared, Chromium, the OpenViking CLI) for coding agents such as Claude Code. Configuration, caches and the workspace live on volumes, so the image can be replaced freely. Paseo, Claude Code, Playwright MCP, Chrome DevTools MCP and the OpenViking CLI update at runtime without a new image.
 
 ## Quickstart
 
@@ -24,6 +24,10 @@ A Debian container image (`ghcr.io/xaroth/paseo-harness`) that runs the [Paseo](
    `pair` prints `PUBLIC_URL`, the host, port and SSL setting to enter under Settings, Add host, Direct connection (or the equivalent `tcp://host:port?ssl=true` Connection URI under Advanced), and a QR code of `PUBLIC_URL` that opens the web UI. The password is `PASEO_PASSWORD`.
 
 The entrypoint registers the `playwright` and `chrome-devtools` MCP servers with Claude Code at each start, both driving the image's headless Chromium. `register-mcp --remove` unregisters them.
+
+## OpenViking
+
+`ov` is the client for an [OpenViking](https://github.com/volcengine/OpenViking) server, which the image does not include. Set the server up with `docker compose exec -u code paseo-harness ov config`.
 
 ## Reverse proxy
 
@@ -85,7 +89,7 @@ Leave `SERVICE_BASE_URL` empty to disable previews.
 
 | Mount | Default | Holds |
 | --- | --- | --- |
-| `/config` | named volume `config` | Claude, Paseo, gh, git, jj config, shell history, ssh keys |
+| `/config` | named volume `config` | Claude, Paseo, gh, git, jj, OpenViking config, shell history, ssh keys |
 | `/cache` | named volume `cache` | Go, Cargo, uv, npm, fnm caches, updated tools, Paseo local models |
 | `$WORKSPACE` | bind mount of `WORKSPACE_HOST` (`./workspace`) | your repos |
 
@@ -104,19 +108,19 @@ Worktrees go to `$WORKSPACE/.worktrees`; the entrypoint sets Paseo's `worktrees.
 
 ## Updates
 
-Paseo, Claude Code, Playwright MCP and Chrome DevTools MCP are installed in the image under `/opt/tools`. Newer versions install into `/cache/tools`, which comes first on `PATH`. The image versions stay as the fallback.
+Paseo, Claude Code, Playwright MCP, Chrome DevTools MCP and the OpenViking CLI (`ov`) are installed in the image under `/opt/tools`. Newer versions install into `/cache/tools`, which comes first on `PATH`. The image versions stay as the fallback.
 
 `update` runs at start (capped by `UPDATE_START_BUDGET`) and then every `UPDATE_INTERVAL`. Each version is installed in a staging directory and verified before it goes live (`--version`; for Paseo, a throwaway daemon must answer `/api/health`). A failed resolve, install or verification keeps the active version and is recorded as the tool's last error. A new Paseo goes live once no agent is running: `update` checks every 60 seconds, then restarts the daemon.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `UPDATE_CHANNEL` | `latest` | `latest`: newest release older than `UPDATE_MIN_AGE`. `image`: image versions only. `pinned`: `PIN_*` versions, image versions for tools without a pin |
-| `UPDATE_TOOLS` | `paseo,claude,playwright-mcp,chrome-devtools-mcp` | tools kept up to date; others use the image version and ignore `PIN_*` |
+| `UPDATE_TOOLS` | `paseo,claude,playwright-mcp,chrome-devtools-mcp,openviking` | tools kept up to date; others use the image version and ignore `PIN_*` |
 | `UPDATE_MIN_AGE` | `12h` | minimum release age; accepts `s`, `m`, `h`, `d` suffixes |
 | `UPDATE_INTERVAL` | `6h` | how often to check while running; `0` checks at start only |
 | `UPDATE_TIMEOUT` | `120` | seconds per install |
 | `UPDATE_START_BUDGET` | `180` | total seconds the start-time update may take before the daemon boots |
-| `PIN_PASEO`, `PIN_CLAUDE`, `PIN_PLAYWRIGHT_MCP`, `PIN_CHROME_DEVTOOLS_MCP` | empty | exact version or npm tag for that tool; empty follows `UPDATE_CHANNEL` |
+| `PIN_PASEO`, `PIN_CLAUDE`, `PIN_PLAYWRIGHT_MCP`, `PIN_CHROME_DEVTOOLS_MCP`, `PIN_OPENVIKING` | empty | exact version or npm tag for that tool; empty follows `UPDATE_CHANNEL` |
 
 An exact pin skips the minimum age and may be older than the image version. To take an urgent fix sooner, set its `PIN_*` in `.env` and run `docker compose up -d`; clear the pin once the release is older than `UPDATE_MIN_AGE`. Otherwise a resolved version that is not newer than the image version uses the image.
 

@@ -20,7 +20,7 @@ services:
       KEYRING: ${KEYRING:-0}
       CLAUDE_CODE_EXPERIMENTAL_CODE_MODE: ${CLAUDE_CODE_EXPERIMENTAL_CODE_MODE:-1}
       UPDATE_CHANNEL: ${UPDATE_CHANNEL:-latest}
-      UPDATE_TOOLS: ${UPDATE_TOOLS:-paseo,claude,playwright-mcp,chrome-devtools-mcp}
+      UPDATE_TOOLS: ${UPDATE_TOOLS:-paseo,claude,playwright-mcp,chrome-devtools-mcp,openviking}
       UPDATE_MIN_AGE: ${UPDATE_MIN_AGE:-12h}
       UPDATE_INTERVAL: ${UPDATE_INTERVAL:-6h}
       UPDATE_TIMEOUT: ${UPDATE_TIMEOUT:-120}
@@ -29,6 +29,7 @@ services:
       PIN_CLAUDE: ${PIN_CLAUDE:-}
       PIN_PLAYWRIGHT_MCP: ${PIN_PLAYWRIGHT_MCP:-}
       PIN_CHROME_DEVTOOLS_MCP: ${PIN_CHROME_DEVTOOLS_MCP:-}
+      PIN_OPENVIKING: ${PIN_OPENVIKING:-}
     volumes:
       - config:/config
       - cache:/cache          # without it, an anonymous volume, lost on down or up -V

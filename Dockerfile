@@ -36,6 +36,10 @@ ARG PLAYWRIGHT_MCP_VERSION=0.0.88
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
     /tmp/install/tool.sh playwright-mcp
+ARG OPENVIKING_VERSION=0.5.8
+RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
+    --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
+    /tmp/install/tool.sh openviking
 ARG PASEO_VERSION=0.22.2
 RUN --mount=type=bind,source=docker/install/tool.sh,target=/tmp/install/tool.sh \
     --mount=type=bind,source=docker/lib/tools.sh,target=/tmp/lib/tools.sh \
@@ -88,6 +92,7 @@ ENV NODE_VERSION=${NODE_VERSION} \
     CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 \
     DISABLE_AUTOUPDATER=1 \
     DO_NOT_TRACK=1 \
+    OPENVIKING_LANG=en \
     NPM_CONFIG_UPDATE_NOTIFIER=false \
     PASEO_LISTEN=0.0.0.0:6767 \
     PASEO_RELAY_ENABLED=false \
