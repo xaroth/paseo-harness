@@ -12,25 +12,28 @@ TOOLS_NODE=/opt/node/current/bin/node
 [ -x "$TOOLS_NODE" ] || TOOLS_NODE=node
 
 # image install order: most frequently bumped last
-TOOLS=(chrome-devtools-mcp playwright-mcp paseo claude)
+TOOLS=(chrome-devtools-mcp playwright-mcp openviking paseo claude)
 
 declare -A TOOL_PKG=(
   [paseo]=@getpaseo/cli
   [claude]=@anthropic-ai/claude-code
   [playwright-mcp]=@playwright/mcp
   [chrome-devtools-mcp]=chrome-devtools-mcp
+  [openviking]=@openviking/cli
 )
 declare -A TOOL_BIN=(
   [paseo]=paseo
   [claude]=claude
   [playwright-mcp]=playwright-mcp
   [chrome-devtools-mcp]=chrome-devtools-mcp
+  [openviking]=ov
 )
 declare -A TOOL_ARG=(
   [paseo]=PASEO_VERSION
   [claude]=CLAUDE_CODE_VERSION
   [playwright-mcp]=PLAYWRIGHT_MCP_VERSION
   [chrome-devtools-mcp]=CHROME_DEVTOOLS_MCP_VERSION
+  [openviking]=OPENVIKING_VERSION
 )
 
 tool_known() { [[ -n "${TOOL_PKG[$1]:-}" ]]; }
@@ -44,9 +47,11 @@ tool_pkg_dir() { echo "$1/$2/current/lib/node_modules/${TOOL_PKG[$2]}"; }
 
 # install env: skip browser downloads, keep claude from writing real config or self-updating.
 # chrome-devtools-mcp --version otherwise leaves a detached update check writing to the npm cache.
+# ov exits 2 until a display language is set.
 tool_install_env() {
   export PUPPETEER_SKIP_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 DISABLE_AUTOUPDATER=1 \
-    NPM_CONFIG_UPDATE_NOTIFIER=false CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1
+    NPM_CONFIG_UPDATE_NOTIFIER=false CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 \
+    OPENVIKING_LANG="${OPENVIKING_LANG:-en}"
 }
 
 # per-tool dead weight, globs relative to the install dir

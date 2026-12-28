@@ -4,7 +4,8 @@ set -euo pipefail
 log() { printf '[entrypoint] %s\n' "$*" >&2; }
 
 CONFIG_DIRS=(/config /config/claude /config/paseo /config/gh /config/git /config/jj
-  /config/shell /config/shell/bashrc.d /config/ssh)
+  /config/shell /config/shell/bashrc.d /config/ssh
+  /config/openviking)
 CACHE_DIRS=(/cache /cache/go /cache/go/pkg /cache/go/pkg/mod /cache/go/build /cache/go/bin
   /cache/cargo /cache/uv /cache/uv/python /cache/npm /cache/fnm
   /cache/fnm/node-versions /cache/fnm/aliases /cache/npm-global /cache/tools /cache/paseo-models)
@@ -98,11 +99,11 @@ HARNESS_ENV_VARS=(WORKSPACE PUBLIC_URL TZ NODE_VERSION CLAUDE_CONFIG_DIR GH_CONF
   PUPPETEER_SKIP_DOWNLOAD PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD
   DISABLE_TELEMETRY DISABLE_ERROR_REPORTING CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
   CLAUDE_CODE_EXPERIMENTAL_CODE_MODE
-  DISABLE_AUTOUPDATER DO_NOT_TRACK
+  DISABLE_AUTOUPDATER DO_NOT_TRACK OPENVIKING_LANG
   PASEO_HOME PASEO_LISTEN PASEO_RELAY_ENABLED PASEO_WEB_UI_ENABLED PASEO_LOCAL_MODELS_DIR
   PASEO_TRUSTED_PROXIES PASEO_HOSTNAMES PASEO_SERVICE_PROXY_PUBLIC_BASE_URL
   UPDATE_CHANNEL UPDATE_TOOLS UPDATE_MIN_AGE UPDATE_INTERVAL UPDATE_TIMEOUT UPDATE_START_BUDGET
-  PIN_PASEO PIN_CLAUDE PIN_PLAYWRIGHT_MCP PIN_CHROME_DEVTOOLS_MCP
+  PIN_PASEO PIN_CLAUDE PIN_PLAYWRIGHT_MCP PIN_CHROME_DEVTOOLS_MCP PIN_OPENVIKING
   XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS)
 
 write_profile_env() {
@@ -267,6 +268,8 @@ user_half() {
   # covers --user runs where the root half never ran
   mkdir -p "${CONFIG_DIRS[@]}" "${CACHE_DIRS[@]}" "$RUN_DIR" 2>/dev/null || true
   link_ssh
+  # ov has no env override for its settings dir
+  ln -sfn /config/openviking "$HOME/.openviking"
   mkdir -p "$(dirname "${GIT_CONFIG_GLOBAL:-/config/git/config}")"
   touch "${GIT_CONFIG_GLOBAL:-/config/git/config}"
 

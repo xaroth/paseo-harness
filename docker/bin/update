@@ -81,7 +81,7 @@ case "$CHANNEL" in latest|image|pinned) ;; *) log "bad UPDATE_CHANNEL '$CHANNEL'
 
 selected_tools() {
   local t sel
-  IFS=, read -ra sel <<<"${UPDATE_TOOLS:-paseo,claude,playwright-mcp,chrome-devtools-mcp}"
+  IFS=, read -ra sel <<<"${UPDATE_TOOLS:-paseo,claude,playwright-mcp,chrome-devtools-mcp,openviking}"
   for t in "${sel[@]}"; do
     t="${t// /}"
     [ -z "$t" ] && continue
